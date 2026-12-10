@@ -1,0 +1,543 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Manrope:wght@400;500;600;700&display=swap');
+
+/* ============================================================
+   SECTION PRINCIPALE
+============================================================ */
+#projets-map-section {
+  height: 70svh !important;
+  max-height: 70svh !important;
+  overflow: hidden !important;
+  position: relative !important;
+  font-family: 'Manrope', sans-serif !important;
+}
+
+@media (max-width: 991px) {
+  #projets-map-section {
+    height: 90svh !important;
+    max-height: 90svh !important;
+  }
+}
+
+/* ============================================================
+   MAP
+============================================================ */
+.pm-map-wrap {
+  position: absolute !important;
+  top: 0 !important; left: 0 !important;
+  right: 0 !important; bottom: 0 !important;
+  width: 100% !important; height: 100% !important;
+  overflow: hidden !important;
+}
+
+#pm-map {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important; height: 100% !important;
+}
+
+.pm-map-gradient { display: none; }
+
+/* ============================================================
+   TOPBAR MOBILE
+============================================================ */
+.pm-topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: transparent;
+  border: none;
+  z-index: 10;
+  padding-bottom: 12px;
+}
+
+.pm-btn-affiner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% - 32px);
+  margin: 16px 16px 0;
+  padding: 12px 16px;
+  background: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.06);
+  cursor: pointer;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0E0000;
+  min-height: 44px;
+}
+
+.pm-btn-affiner > span { flex: 1; }
+
+.pm-badge {
+  display: flex;
+  align-items: center; justify-content: center;
+  background: #AD330A; color: #FBF8F2;
+  border-radius: 50%;
+  width: 20px; height: 20px;
+  min-width: 20px; min-height: 20px;
+  max-width: 20px; max-height: 20px;
+  font-size: 11px; font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pm-chevron { color: #8A7C6A; flex-shrink: 0; transform: rotate(90deg); }
+
+.pm-chips-actifs {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  padding: 1rem 16px 0;
+}
+.pm-chips-actifs:empty { padding-bottom: 0; }
+
+.pm-chip-actif {
+  display: flex; align-items: center; gap: 4px;
+  padding: 4px 10px;
+  background: #FBF8F2;
+  border: 1px solid #D9D9D9; border-radius: 2px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px; font-weight: 600; color: #0E0000;
+  cursor: pointer; min-height: 28px;
+}
+
+/* ============================================================
+   FILTRES DESKTOP
+============================================================ */
+.pm-filtres-desktop { display: none; }
+
+@media (min-width: 992px) {
+  .pm-topbar { display: none !important; }
+
+  .pm-filtres-desktop {
+    display: flex !important; flex-direction: column !important;
+    position: absolute !important;
+    top: 32px !important; left: 32px !important;
+    width: 264px !important;
+    background: rgba(255,255,255,0.50) !important;
+    border: 1px solid rgba(255,255,255,0.72) !important;
+    box-shadow: 0px 4px 16px rgba(0,0,0,0.04) !important;
+    border-radius: 2px !important;
+    padding: 24px 20px !important;
+    box-sizing: border-box !important;
+    z-index: 10 !important;
+  }
+
+  .pm-filtres-desktop .pm-sheet-label {
+    font-family: 'Manrope', sans-serif !important;
+    font-weight: 700 !important; font-size: 18px !important;
+    letter-spacing: 0.08em !important; text-transform: uppercase !important;
+    color: #0E0000 !important; display: block !important;
+    margin-bottom: 12px !important; padding-bottom: 12px !important;
+    border-bottom: 1px solid #D9D9D9 !important;
+  }
+
+  .pm-filtres-desktop .pm-sheet-section { margin-bottom: 24px !important; }
+  .pm-filtres-desktop .pm-sheet-section:last-child { margin-bottom: 0 !important; }
+
+  .pm-pills-desktop {
+    display: flex !important; flex-direction: column !important; gap: 8px !important;
+  }
+
+  .pm-pill-desktop {
+    box-sizing: border-box !important;
+    display: flex !important; align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important; height: 45px !important;
+    padding: 0 11px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #D9D9D9 !important; border-radius: 2px !important;
+    outline: none !important;
+    font-family: 'Manrope', sans-serif !important;
+    font-size: 14px !important; font-weight: 700 !important;
+    letter-spacing: 0.08em !important; text-transform: uppercase !important;
+    color: #0E0000 !important; cursor: pointer !important;
+    transition: background 0.15s ease !important;
+  }
+
+  .pm-pill-desktop:hover { background: #EEEEEE !important; }
+
+  .pm-pill-desktop.pm-pill--actif {
+    background: #0E0000 !important; border-color: #0E0000 !important; color: #FFFFFF !important;
+  }
+
+  .pm-pill-desktop.pm-pill--actif .pm-pill-radio {
+    background: #FFFFFF !important; border-color: #FFFFFF !important;
+  }
+
+  .pm-bottombar-desktop {
+    display: flex !important; align-items: center !important; gap: 6px !important;
+    position: absolute !important; bottom: 24px !important; left: 32px !important;
+    z-index: 10 !important;
+  }
+
+  .pm-bottombar { display: none !important; }
+  .pm-filtres-sheet, .pm-backdrop { display: none !important; }
+
+  .pm-card {
+    border-radius: 2px !important;
+    border: 1px solid rgba(255,255,255,0.72) !important;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.08) !important;
+    backdrop-filter: blur(4px) !important;
+    max-width: 197px !important;
+    display: none !important;
+  }
+  .pm-card:not(:empty) { display: block !important; }
+  .pm-card-photo-wrap { height: 140px !important; aspect-ratio: unset !important; }
+  .pm-card-title { font-size: 16px !important; font-weight: 500 !important; font-family: 'Manrope', sans-serif !important; }
+  .pm-card-cta { height: 24px !important; padding: 16px 16px 18px !important; font-size: 12px !important; border-radius: 1px !important; justify-content: center !important; }
+}
+
+/* ============================================================
+   FILTRES DESKTOP — ANTI-CHEVAUCHEMENT AVEC LE COMPTEUR
+   (A) Le panneau ne descend jamais dans la zone du compteur :
+       max-height = section − marge haute − zone réservée en bas.
+       S'il manque de place, il scrolle en interne
+       (attribut data-lenis-prevent posé en JS).
+   (C) Sous 820 px de hauteur de viewport : version compacte
+       (~375 px au lieu de ~470 px) pour éviter le scroll
+       sur les laptops standards.
+   Seuils : ≥ 820 px → rendu normal, sans scroll
+            ~615–820 px → compact, sans scroll
+            < ~615 px → compact + scroll interne
+============================================================ */
+@media (min-width: 992px) {
+  #projets-map-section {
+    --pm-panel-top: 32px;    /* marge haute du panneau */
+    --pm-panel-left: 32px;   /* marge gauche panneau + compteur */
+    --pm-reserve-bas: 64px;  /* compteur (bottom 24 + ~20 de haut) + 20 d'air */
+  }
+
+  .pm-filtres-desktop {
+    top: var(--pm-panel-top) !important;
+    left: var(--pm-panel-left) !important;
+    max-height: calc(100% - var(--pm-panel-top) - var(--pm-reserve-bas)) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #D9D9D9 transparent;
+  }
+
+  /* Les sections ne doivent pas être écrasées par le flex column :
+     c'est le panneau qui scrolle, pas elles qui rétrécissent */
+  .pm-filtres-desktop .pm-sheet-section { flex-shrink: 0 !important; }
+
+  .pm-bottombar-desktop {
+    left: var(--pm-panel-left) !important;
+  }
+}
+
+@media (min-width: 992px) and (max-height: 820px) {
+  #projets-map-section {
+    --pm-panel-top: 24px;
+    --pm-panel-left: 24px;
+    --pm-reserve-bas: 56px;  /* compteur (bottom 20 + ~20 de haut) + 16 d'air */
+  }
+  .pm-filtres-desktop { padding: 16px !important; }
+  .pm-filtres-desktop .pm-sheet-label {
+    font-size: 14px !important;
+    margin-bottom: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  .pm-filtres-desktop .pm-sheet-section { margin-bottom: 16px !important; }
+  .pm-filtres-desktop .pm-sheet-section:last-child { margin-bottom: 0 !important; }
+  .pm-pills-desktop { gap: 6px !important; }
+  .pm-pill-desktop { height: 36px !important; font-size: 13px !important; }
+  .pm-bottombar-desktop { bottom: 20px !important; }
+}
+
+/* ============================================================
+   MARQUEURS — jc-pulse
+============================================================ */
+.pm-marker-wrap {
+  cursor: pointer;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.pm-marker-wrap .jc-pulse {
+  position: relative;
+  width: 18px; height: 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.pm-marker-wrap .jc-pulse-dot {
+  position: relative;
+  z-index: 2;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  transform: scale(1);
+  transition: transform 0.35s cubic-bezier(.22, 1, .36, 1);
+}
+
+.pm-marker-wrap .jc-pulse-halo {
+  position: absolute;
+  border-radius: 50%;
+  width: 18px; height: 18px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pm-marker-wrap .jc-pulse[data-pulse-active] .jc-pulse-dot {
+  transform: scale(1.35);
+}
+
+.pm-marker-wrap .jc-pulse[data-pulse-active] .jc-pulse-halo {
+  animation: jc-halo-expand 1s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+@keyframes jc-halo-expand {
+  0%   { opacity: 0.45; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0;    transform: translate(-50%, -50%) scale(4); }
+}
+
+/* ============================================================
+   CARD PROJET
+============================================================ */
+.pm-card {
+  position: absolute;
+  bottom: calc(44px + 0.5rem);
+  left: 50%; transform: translateX(-50%) translateY(110%);
+  width: 50%; max-width: 440px;
+  background: rgba(255,255,255,0.72);
+  border-radius: 12px 12px 0 0;
+  border: 1px solid rgba(255,255,255,0.72);
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(.22,1,.36,1);
+  z-index: 20; pointer-events: none; display: none;
+}
+.pm-card:not(:empty) { display: block; }
+.pm-card--bottom { transform: translateX(-50%) translateY(110%); pointer-events: none; }
+.pm-card--bottom.pm-card--visible { transform: translateX(-50%) translateY(0) !important; pointer-events: auto !important; }
+
+.pm-card-photo-wrap { position: relative; aspect-ratio: 1/1; background: #EDE7DC; overflow: hidden; }
+.pm-card-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pm-card-photo-placeholder {
+  width: 100%; height: 100%;
+  background: repeating-linear-gradient(45deg, #E8E1D4 0px, #E8E1D4 10px, #EDE7DC 10px, #EDE7DC 20px);
+}
+
+.pm-card-tag {
+  position: absolute; top: 10px; left: 10px;
+  height: 21px; display: flex; align-items: center; gap: 5px;
+  padding: 0 7px; background: #FFFFFF; border-radius: 1px; white-space: nowrap;
+}
+.pm-card-tag-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.pm-card-tag-label { font-family: 'Manrope', sans-serif; font-size: 10px; font-weight: 600; color: #000000; }
+
+.pm-card-close {
+  position: absolute; top: 10px; right: 10px;
+  width: 21px; height: 21px; border-radius: 50%;
+  background: rgba(255,255,255,0.9); border: none; cursor: pointer;
+  font-size: 13px; color: #0E0000;
+  display: flex; align-items: center; justify-content: center; line-height: 1;
+}
+
+.pm-card-body { padding: 12px 17px 10px; }
+.pm-card-info { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+.pm-card-title { font-family: 'Manrope', sans-serif; font-size: 16px; font-weight: 500; color: #000000; margin: 0; }
+.pm-card-arr { font-family: 'Manrope', sans-serif; font-size: 10px; font-weight: 500; color: #000000; white-space: nowrap; margin-left: 8px; flex-shrink: 0; }
+.pm-card-meta { display: flex; align-items: center; gap: 10px; font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 400; color: #000000; margin-bottom: 10px; }
+.pm-card-cta {
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 17px 16px; height: 24px; padding: 16px 16px 18px;
+  background: #0E0000; border-radius: 1px; color: #FFFFFF;
+  font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 500;
+  text-decoration: none; cursor: pointer;
+}
+
+/* ============================================================
+   BACKDROP
+============================================================ */
+.pm-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(14,0,0,0.35);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease; z-index: 15;
+}
+.pm-backdrop--visible { opacity: 1; pointer-events: auto; }
+
+/* ============================================================
+   BOTTOM SHEET FILTRES (mobile)
+============================================================ */
+.pm-filtres-sheet {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: #FFFFFF; border-radius: 16px 16px 0 0;
+  padding: 0 20px 0;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(.22,1,.36,1);
+  z-index: 25;
+}
+.pm-sheet--visible { transform: translateY(0); }
+.pm-sheet-handle { width: 36px; height: 4px; background: #D8CEBC; border-radius: 2px; margin: 12px auto 4px; }
+.pm-sheet-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 0 16px; }
+.pm-sheet-titre { font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #0E0000; text-transform: uppercase; }
+.pm-sheet-close { width: 30px; height: 30px; border-radius: 50%; background: #EDE7DC; border: none; cursor: pointer; font-size: 17px; color: #0E0000; display: flex; align-items: center; justify-content: center; }
+.pm-sheet-section { margin-bottom: 18px; }
+.pm-sheet-label { display: block; font-family: 'Manrope', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #8A7C6A; margin-bottom: 10px; text-transform: uppercase; }
+.pm-pills-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.pm-pill {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 14px; outline: none;
+  background: #FFFFFF; border: 1px solid #D9D9D9; border-radius: 2px;
+  font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: #0E0000;
+  cursor: pointer; min-height: 44px;
+}
+.pm-pill--actif { background: #0E0000; border-color: #0E0000; color: #FFFFFF; }
+.pm-pill-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.pm-pill-radio { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #D9D9D9; flex-shrink: 0; }
+.pm-pill--actif .pm-pill-radio { background: #FFFFFF; border-color: #FFFFFF; }
+
+.pm-sheet-actions { display: flex; gap: 8px; margin-top: 2rem; margin-bottom: 2rem; }
+.pm-btn-reset { flex: 0 0 auto; padding: 13px 20px; background: none; border: 1px solid #D9D9D9; border-radius: 2px; font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 600; color: #0E0000; cursor: pointer; min-height: 44px; }
+.pm-btn-voir { flex: 1; padding: 13px 20px; background: #0E0000; border: none; border-radius: 2px; font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 700; color: #FFFFFF; cursor: pointer; min-height: 44px; }
+
+/* ============================================================
+   BOTTOMBAR MOBILE
+============================================================ */
+.pm-bottombar {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 16px; background: #FFFFFF; height: 44px;
+  box-sizing: border-box; z-index: 5;
+  border-top: 0.5px solid rgba(0,0,0,0.06);
+}
+.pm-bottombar-desktop { display: none; }
+.pm-compteur-label { font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #0E0000; text-transform: uppercase; }
+.pm-compteur-nb { font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #AD330A; }
+
+.pm-filtres-sheet .pm-pill.pm-pill--actif,
+.pm-pills-row .pm-pill.pm-pill--actif {
+  background: #0E0000 !important; border-color: #0E0000 !important; color: #FFFFFF !important;
+}
+.pm-filtres-sheet .pm-pill.pm-pill--actif .pm-pill-radio,
+.pm-pills-row .pm-pill.pm-pill--actif .pm-pill-radio {
+  background: #FFFFFF !important; border-color: #FFFFFF !important;
+}
+
+.mapboxgl-ctrl-bottom-left { display: none !important; }
+
+/* ============================================================
+   CLUSTERS
+============================================================ */
+.pm-cluster {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #AD330A; color: #FFFFFF;
+  font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: transform 0.2s ease;
+}
+.pm-cluster:hover { transform: scale(1.1); }
+
+.pm-cluster-label { font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 400; color: rgba(0,0,0,0.25); pointer-events: none; white-space: nowrap; padding-left: 6px; }
+
+.pm-pill-count { font-family: 'Manrope', sans-serif; font-size: 11px; font-weight: 400; color: #8A7C6A; margin-left: auto; padding-left: 6px; flex-shrink: 0; }
+.pm-pill--actif .pm-pill-count { color: rgba(255,255,255,0.6); }
+.pm-pill-desktop .pm-pill-count { font-size: 11px; color: #8A7C6A; }
+.pm-pill-desktop.pm-pill--actif .pm-pill-count { color: rgba(255,255,255,0.6); }
+
+/* ============================================================
+   SCROLL TRAP
+============================================================ */
+.pm-scroll-trap {
+  position: absolute; inset: 0; z-index: 30; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; transition: opacity 0.3s ease;
+}
+.pm-scroll-trap--actif { opacity: 0; pointer-events: none; }
+.pm-scroll-trap-msg {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px; background: #0E0000; border-radius: 2px;
+  box-shadow: 0px 4px 16px rgba(0,0,0,0.12);
+  font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 600; color: #FFFFFF;
+  pointer-events: none; white-space: nowrap;
+}
+
+@media (min-width: 992px) {
+  .pm-scroll-trap { align-items: flex-start; justify-content: flex-end; padding: 32px 32px 0 0; }
+}
+
+/* ============================================================
+   BOUTON RECENTRER
+============================================================ */
+@media (min-width: 992px) {
+  .pm-recentrer {
+    position: absolute; bottom: 28px; right: 32px; z-index: 10;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.9);
+    border: 1px solid rgba(0,0,0,0.08); border-radius: 50%;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.08);
+    color: #0E0000; cursor: pointer;
+    transition: background 0.15s ease;
+    transform: translateY(50%);
+  }
+  .pm-recentrer:hover { background: #FFFFFF; }
+}
+
+@media (max-width: 991px) {
+  .pm-recentrer {
+    position: absolute; bottom: 8px; right: 16px; z-index: 10;
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; border: none; border-radius: 50%;
+    box-shadow: none; color: #0E0000; cursor: pointer;
+  }
+}
+
+/* ============================================================
+   HOVER — devices avec pointeur précis uniquement
+============================================================ */
+@media (hover: hover) and (pointer: fine) {
+
+  .pm-cluster {
+    transition: transform 0.25s cubic-bezier(.22, 1, .36, 1),
+                box-shadow 0.25s ease, background 0.2s ease;
+  }
+  .pm-cluster:hover {
+    transform: scale(1.1); background: #8E2608;
+    box-shadow: 0 4px 14px rgba(173,51,10,0.28);
+  }
+
+  .pm-btn-affiner { transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
+  .pm-btn-affiner:hover { background: #F5F0EA; box-shadow: 0 4px 16px rgba(0,0,0,0.08); transform: translateY(-1px); }
+  .pm-btn-affiner:active { transform: translateY(0); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+  .pm-chip-actif { transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
+  .pm-chip-actif:hover { background: #EDE7DC; border-color: #BFB8AF; transform: translateY(-1px); }
+
+  .pm-pill-desktop { transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important; }
+  .pm-pill-desktop:hover:not(.pm-pill--actif) { background: #F5F0EA !important; border-color: #BFB8AF !important; }
+  .pm-pill-desktop.pm-pill--actif:hover { background: #2A1610 !important; }
+
+  .pm-pill { transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+  .pm-pill:hover:not(.pm-pill--actif) { background: #F5F0EA; border-color: #BFB8AF; }
+
+  .pm-btn-reset { transition: background 0.18s ease, border-color 0.18s ease; }
+  .pm-btn-reset:hover { background: #F5F0EA; border-color: #BFB8AF; }
+
+  .pm-btn-voir { transition: background 0.18s ease, transform 0.2s ease; }
+  .pm-btn-voir:hover { background: #1F0A05; transform: translateY(-1px); }
+  .pm-btn-voir:active { transform: translateY(0); }
+
+  .pm-card { transition: transform 0.4s cubic-bezier(.22, 1, .36, 1), box-shadow 0.25s ease; }
+  .pm-card:not(:empty):hover { box-shadow: 0 8px 24px rgba(0,0,0,0.13) !important; }
+
+  .pm-card-cta { transition: background 0.18s ease, letter-spacing 0.25s ease; }
+  .pm-card:not(:empty):hover .pm-card-cta { background: #1F0A05; letter-spacing: 0.03em; }
+
+  .pm-card-close { transition: background 0.18s ease, transform 0.2s ease; }
+  .pm-card-close:hover { background: #FFFFFF; transform: scale(1.15); }
+
+  .pm-recentrer { transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.2s ease !important; }
+  .pm-recentrer:hover { background: #FFFFFF !important; box-shadow: 0 4px 12px rgba(0,0,0,0.12) !important; transform: translateY(50%) scale(1.08) !important; }
+
+  #projets-map-section:hover .pm-compteur-nb { text-shadow: 0 0 12px rgba(173,51,10,0.18); transition: text-shadow 0.4s ease; }
+}
