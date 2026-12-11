@@ -241,6 +241,9 @@
     'Paris 15e': [2.2882, 48.8407], 'Paris 16e': [2.2720, 48.8560],
     'Paris 17e': [2.3062, 48.8887], 'Paris 18e': [2.3491, 48.8925],
     'Paris 19e': [2.3829, 48.8858], 'Paris 20e': [2.4017, 48.8642],
+    // Hors Paris : même logique (un cluster par commune, même pour un seul projet).
+    // La clé doit être identique au champ CMS « arrondissement » (data-projet-arr).
+    'Levallois-Perret': [2.2875, 48.8950],
   };
 
   function compterProjets() {
